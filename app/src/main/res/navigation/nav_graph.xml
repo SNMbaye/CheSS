@@ -3,13 +3,26 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/StartFragment">
+    app:startDestination="@id/startFragment">
 
     <fragment
-        android:id="@+id/StartFragment"
-        android:name="com.example.chess2.StartFragment"
-        android:label="Start"
-        tools:layout="@layout/fragment_start" />
+        android:id="@+id/loginFragment"
+        android:name="com.example.chess2.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login">
+
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.example.chess2.RegisterFragment"
+        android:label="Register"
+        tools:layout="@layout/fragment_register" />
+
 
     <fragment
         android:id="@+id/HomeFragment"
@@ -34,4 +47,8 @@
         android:name="com.example.chess2.GameFragment"
         android:label="Game"
         tools:layout="@layout/fragment_game" />
+    <fragment
+        android:id="@+id/startFragment"
+        android:name="com.example.chess2.StartFragment"
+        android:label="StartFragment" />
 </navigation>

@@ -1,3 +1,4 @@
+
 package com.example.chess2;
 
 import android.os.Bundle;
@@ -31,7 +32,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Diese Screens sind "oberste Ebene": dort wird kein Zurück-Pfeil angezeigt
         appBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.StartFragment,
+                R.id.startFragment,
                 R.id.HomeFragment,
                 R.id.StatisticsFragment,
                 R.id.SettingsFragment,

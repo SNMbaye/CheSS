@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "327260945943",
+    "project_id": "chess-1222c",
+    "storage_bucket": "chess-1222c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:327260945943:android:b96b313fa92050a1436652",
+        "android_client_info": {
+          "package_name": "com.example.chess"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIBWGrBEvGywEQUoJYPIydz2LLPwpddAM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:327260945943:android:570c36787cad79e1436652",
+        "android_client_info": {
+          "package_name": "com.example.chess2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAIBWGrBEvGywEQUoJYPIydz2LLPwpddAM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
