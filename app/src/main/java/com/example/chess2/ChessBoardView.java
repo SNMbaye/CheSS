@@ -9,7 +9,11 @@ import android.view.MotionEvent;
 import android.view.View;
 
 public class ChessBoardView extends View {
+    public ChessBoardView(Context context) {
+        super(context);
+    }
 
+    /**
     private final Paint lightPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint darkPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint selectPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -150,5 +154,5 @@ public class ChessBoardView extends View {
             }
         }
         invalidate(); // zeichnet die View neu
-    }
+    }**/
 }

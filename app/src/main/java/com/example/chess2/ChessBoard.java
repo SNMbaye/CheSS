@@ -2,6 +2,7 @@ package com.example.chess2;
 
 public class ChessBoard {
 
+    /**
     private final ChessPiece[][] squares = new ChessPiece[8][8];
 
     public ChessBoard() {
@@ -49,5 +50,5 @@ public class ChessBoard {
         if (piece != null) {
             piece.setHasMoved(true);
         }
-    }
+    }**/
 }
