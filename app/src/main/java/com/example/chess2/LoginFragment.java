@@ -22,7 +22,7 @@ public class LoginFragment extends Fragment {
             @Nullable Bundle savedInstanceState) {
 
         return inflater.inflate(
-                R.layout.fragment_login,
+                R.layout.login,
                 container,
                 false
         );
