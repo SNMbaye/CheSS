@@ -1,8 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- Base application theme. (dunkler Modus) -->
     <style name="Base.Theme.CheSS2" parent="Theme.Material3.DayNight.NoActionBar">
-        <style name="Base.Theme.CheSS2" parent="Theme.Material3.DayNight.NoActionBar">
-            <item name="android:windowBackground">@drawable/app_background</item>
-        </style>
+        <item name="android:windowBackground">@drawable/app_background</item>
     </style>
 </resources>
