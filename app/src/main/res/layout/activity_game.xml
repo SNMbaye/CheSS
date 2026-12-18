@@ -2,7 +2,9 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:fitsSystemWindows="true"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F8F6FC">
 
     <com.example.chess2.ChessBoardView
         android:id="@+id/chessBoardView"
@@ -10,5 +12,50 @@
         android:layout_height="411dp"
         android:layout_gravity="center"
         android:layout_margin="8dp" />
+
+    <!-- Spiel beenden -->
+    <Button
+        android:id="@+id/endGameButton"
+        android:layout_width="58dp"
+        android:layout_height="64dp"
+        android:backgroundTint="#6750A4"
+        android:text="X"
+        android:textSize="23dp" />
+
+    <!-- Stoppuhr temp. Platzhalter -->
+    <TextView
+        android:layout_width="218dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:text="( XX : XX | XX : XX)"
+        android:textColor="#262036"
+        android:textSize="23dp"
+        android:textStyle="bold" />
+
+    <!--Spielstand-->
+    <TextView
+        android:layout_width="106dp"
+        android:layout_height="130dp"
+        android:layout_marginBottom="12dp"
+        android:text="-4"
+        android:textColor="#262036"
+        android:textSize="23dp"
+        android:textStyle="bold" />
+
+    <!--Icon You-->
+    <ImageView
+        android:id="@+id/yourImage"
+        android:layout_width="200dp"
+        android:layout_height="154dp"
+        android:contentDescription="Your image"
+        android:src="@drawable/chess_image" />
+
+    <!--Icon Opponent-->
+    <ImageView
+        android:id="@+id/yourRivalImage"
+        android:layout_width="200dp"
+        android:layout_height="154dp"
+        android:contentDescription="yourRivalImage"
+        android:src="@drawable/chess_image" />
 
 </FrameLayout>
