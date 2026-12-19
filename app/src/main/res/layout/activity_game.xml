@@ -56,7 +56,7 @@
         android:layout_marginBottom="12dp"
         android:contentDescription="Bild deines Gegners"
         android:scaleType="centerCrop"
-        android:src="@drawable/chess_image"
+        android:src="@drawable/chessplayer_image"
         app:layout_constraintBottom_toTopOf="@id/chessBoardView"
         app:layout_constraintStart_toStartOf="@id/chessBoardView" />
 
@@ -94,7 +94,7 @@
         android:layout_marginTop="12dp"
         android:contentDescription="Dein Bild"
         android:scaleType="centerCrop"
-        android:src="@drawable/chess_image"
+        android:src="@drawable/chessplayer_image"
         app:layout_constraintStart_toStartOf="@id/chessBoardView"
         app:layout_constraintTop_toBottomOf="@id/chessBoardView" />
 
