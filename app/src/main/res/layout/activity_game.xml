@@ -51,8 +51,8 @@
     <!--Icon Opponent-->
     <ImageView
         android:id="@+id/yourRivalImage"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+        android:layout_width="84dp"
+        android:layout_height="84dp"
         android:layout_marginBottom="12dp"
         android:contentDescription="Bild deines Gegners"
         android:scaleType="centerCrop"
@@ -89,12 +89,12 @@
     <!--Icon You-->
     <ImageView
         android:id="@+id/yourImage"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
+        android:layout_width="84dp"
+        android:layout_height="84dp"
         android:layout_marginTop="12dp"
         android:contentDescription="Dein Bild"
         android:scaleType="centerCrop"
-        android:src="@drawable/chessplayer_image"
+        android:src="@drawable/chessplayer2_image"
         app:layout_constraintStart_toStartOf="@id/chessBoardView"
         app:layout_constraintTop_toBottomOf="@id/chessBoardView" />
 
