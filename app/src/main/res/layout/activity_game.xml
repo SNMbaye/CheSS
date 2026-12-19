@@ -1,61 +1,127 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#F8F6FC">
-
-    <com.example.chess2.ChessBoardView
-        android:id="@+id/chessBoardView"
-        android:layout_width="349dp"
-        android:layout_height="411dp"
-        android:layout_gravity="center"
-        android:layout_margin="8dp" />
+    android:background="#F8F6FC"
+    android:padding="16dp"
+    tools:context=".GameActivity">
 
     <!-- Spiel beenden -->
     <Button
         android:id="@+id/endGameButton"
-        android:layout_width="58dp"
-        android:layout_height="64dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:backgroundTint="#6750A4"
         android:text="X"
-        android:textSize="23dp" />
-
-    <!-- Stoppuhr temp. Platzhalter -->
-    <TextView
-        android:layout_width="218dp"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:text="( XX : XX | XX : XX)"
-        android:textColor="#262036"
-        android:textSize="23dp"
-        android:textStyle="bold" />
+        android:textSize="18sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!--Spielstand-->
     <TextView
-        android:layout_width="106dp"
-        android:layout_height="130dp"
-        android:layout_marginBottom="12dp"
-        android:text="-4"
+        android:id="@+id/scoreText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Platzhalter Spielstand)"
         android:textColor="#262036"
         android:textSize="23dp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/endGameButton"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/endGameButton" />
 
-    <!--Icon You-->
-    <ImageView
-        android:id="@+id/yourImage"
-        android:layout_width="200dp"
-        android:layout_height="154dp"
-        android:contentDescription="Your image"
-        android:src="@drawable/chess_image" />
+    <!-- Schachbrett: so groß wie möglich, aber quadratisch -->
+    <com.example.chess2.ChessBoardView
+        android:id="@+id/chessBoardView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="72dp"
+        android:layout_marginBottom="72dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/endGameButton" />
 
     <!--Icon Opponent-->
     <ImageView
         android:id="@+id/yourRivalImage"
-        android:layout_width="200dp"
-        android:layout_height="154dp"
-        android:contentDescription="yourRivalImage"
-        android:src="@drawable/chess_image" />
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginBottom="12dp"
+        android:contentDescription="Bild deines Gegners"
+        android:scaleType="centerCrop"
+        android:src="@drawable/chess_image"
+        app:layout_constraintBottom_toTopOf="@id/chessBoardView"
+        app:layout_constraintStart_toStartOf="@id/chessBoardView" />
 
-</FrameLayout>
+    <!--Name Opponent-->
+    <TextView
+        android:id="@+id/rivalNameText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:text="Gegner"
+        android:textColor="#262036"
+        android:textSize="18sp"
+        app:layout_constraintBottom_toBottomOf="@id/yourRivalImage"
+        app:layout_constraintStart_toEndOf="@id/yourRivalImage"
+        app:layout_constraintTop_toTopOf="@id/yourRivalImage" />
+
+    <!--Timer Opponent-->
+    <TextView
+        android:id="@+id/rivalTimerText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="05:00"
+        android:textColor="#262036"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/yourRivalImage"
+        app:layout_constraintEnd_toEndOf="@id/chessBoardView"
+        app:layout_constraintTop_toTopOf="@id/yourRivalImage" />
+
+    <!--Icon You-->
+    <ImageView
+        android:id="@+id/yourImage"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="12dp"
+        android:contentDescription="Dein Bild"
+        android:scaleType="centerCrop"
+        android:src="@drawable/chess_image"
+        app:layout_constraintStart_toStartOf="@id/chessBoardView"
+        app:layout_constraintTop_toBottomOf="@id/chessBoardView" />
+
+    <!--Name You-->
+    <TextView
+        android:id="@+id/yourNameText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:text="Du"
+        android:textColor="#262036"
+        android:textSize="18sp"
+        app:layout_constraintBottom_toBottomOf="@id/yourImage"
+        app:layout_constraintStart_toEndOf="@id/yourImage"
+        app:layout_constraintTop_toTopOf="@id/yourImage" />
+
+    <!--Timer You-->
+    <TextView
+        android:id="@+id/yourTimerText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="05:00"
+        android:textColor="#262036"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/yourImage"
+        app:layout_constraintEnd_toEndOf="@id/chessBoardView"
+        app:layout_constraintTop_toTopOf="@id/yourImage" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
