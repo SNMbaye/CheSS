@@ -1,8 +1,6 @@
 package com.example.chess2;
-
 public class ChessBoard {
 
-    /**
     private final ChessPiece[][] squares = new ChessPiece[8][8];
 
     public ChessBoard() {
@@ -17,11 +15,13 @@ public class ChessBoard {
             }
         }
 
+        // Reihenfolge der Figuren in der hintersten Reihe, von links nach rechts
         PieceType[] backRank = {
                 PieceType.ROOK, PieceType.KNIGHT, PieceType.BISHOP, PieceType.QUEEN,
                 PieceType.KING, PieceType.BISHOP, PieceType.KNIGHT, PieceType.ROOK
         };
 
+        // Figuren aufstellen
         for (int c = 0; c < 8; c++) {
             squares[0][c] = new ChessPiece(backRank[c], PieceColor.BLACK);
             squares[1][c] = new ChessPiece(PieceType.PAWN, PieceColor.BLACK);
@@ -30,14 +30,17 @@ public class ChessBoard {
         }
     }
 
+    // prüften, ob eine Position auf dem Brett liegt
     public boolean isOnBoard(int row, int col) {
         return row >= 0 && row < 8 && col >= 0 && col < 8;
     }
 
+    // liefert die Figur auf dem Feld (oder null)
     public ChessPiece getPiece(int row, int col) {
         return squares[row][col];
     }
 
+    // stellt eine Figur auf ein Feld
     public void setPiece(int row, int col, ChessPiece piece) {
         squares[row][col] = piece;
     }
@@ -50,5 +53,5 @@ public class ChessBoard {
         if (piece != null) {
             piece.setHasMoved(true);
         }
-    }**/
+    }
 }
