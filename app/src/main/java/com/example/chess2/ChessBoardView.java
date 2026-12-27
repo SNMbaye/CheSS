@@ -17,6 +17,10 @@ public class ChessBoardView extends View {
     private final Paint lightPaint = new Paint();
     private final Paint darkPaint = new Paint();
 
+    // Paints für die Figuren-Symbole: Füllung und schwarzer Rand
+    private final Paint piecePaint = new Paint();
+    private final Paint outlinePaint = new Paint();
+
     // Wird benutzt, wenn die View im Code mit new ChessBoardView(this) erzeugt wird
     public ChessBoardView(Context context) {
         super(context);
@@ -33,6 +37,15 @@ public class ChessBoardView extends View {
     private void init() {
         lightPaint.setColor(Color.parseColor("#EEEED2"));
         darkPaint.setColor(Color.parseColor("#769656"));
+
+        // Symbole mittig im Feld ausrichten
+        piecePaint.setTextAlign(Paint.Align.CENTER);
+        outlinePaint.setTextAlign(Paint.Align.CENTER);
+
+        // Der Rand: nur Kontur, nicht gefüllt
+        outlinePaint.setStyle(Paint.Style.STROKE);
+        outlinePaint.setStrokeWidth(3);
+        outlinePaint.setColor(Color.BLACK);
     }
 
     @Override
@@ -41,6 +54,10 @@ public class ChessBoardView extends View {
 
         // Feldgröße: die kleinere Seite durch 8, damit die Felder quadratisch sind
         float cell = Math.min(getWidth(), getHeight()) / 8f;
+
+        // Schriftgröße hängt von der Feldgröße ab
+        piecePaint.setTextSize(cell * 0.8f);
+        outlinePaint.setTextSize(cell * 0.8f);
 
         boolean white = true;
         for (int row = 0; row < 8; row++) {
@@ -61,9 +78,49 @@ public class ChessBoardView extends View {
 
                 canvas.drawRect(left, top, right, bottom, paint);
 
+
+                // Figur auf diesem Feld zeichnen (falls eine da ist)
+                ChessPiece piece = board.getPiece(row, col);
+                if (piece != null) {
+                    String symbol = symbolFor(piece.getType());
+
+                    // Mittelpunkt des Feldes; y etwas tiefer, weil Text auf der Grundlinie steht
+                    float x = left + cell / 2;
+                    float y = top + cell * 0.8f;
+
+                    if (piece.getColor() == PieceColor.WHITE) {
+                        piecePaint.setColor(Color.WHITE);
+                    } else {
+                        piecePaint.setColor(Color.BLACK);
+                    }
+
+                    canvas.drawText(symbol, x, y, piecePaint);   // Füllung
+                    canvas.drawText(symbol, x, y, outlinePaint); // Rand
+                }
+
                 white = !white; // nächstes Feld in der Reihe: andere Farbe
             }
             white = !white; // neue Reihe beginnt mit derselben Farbe wie das letzte Feld
+        }
+    }
+
+    // Liefert das Schach-Symbol zum Figurentyp.
+    // Für beide Farben wird das ausgefüllte Symbol benutzt und selbst eingefärbt.
+    // \uFE0E sorgt dafür, dass es als Text und nicht als buntes Emoji angezeigt wird.
+    private String symbolFor(PieceType type) {
+        switch (type) {
+            case KING:
+                return "\u265A\uFE0E";
+            case QUEEN:
+                return "\u265B\uFE0E";
+            case ROOK:
+                return "\u265C\uFE0E";
+            case BISHOP:
+                return "\u265D\uFE0E";
+            case KNIGHT:
+                return "\u265E\uFE0E";
+            default:
+                return "\u265F\uFE0E"; // PAWN
         }
     }
 }
