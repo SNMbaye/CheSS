@@ -11,8 +11,10 @@ import java.util.List;
 
 
 public class ChessBoardView extends View {
-    // Model: gibt an welche Figur wo steht (später zum Zeichnen der Figuren)
-    private final ChessBoard board = new ChessBoard();
+    // Model: Spiellogik (wer ist am Zug, welche Züge sind erlaubt)
+    private final ChessBoard game = new ChessGame();
+    // Abkürzung zum Brett dieses Spiels (welche Figur wo steht), z. B. für onDraw
+    private final ChessBoard board = game.getBoard();
 
 
     // Paints als Instanzvariablen, damit sie nicht bei jedem onDraw neu entstehen
@@ -165,8 +167,8 @@ public class ChessBoardView extends View {
         ChessPiece tapped = board.getPiece(row, col);
 
         if (selectedRow == -1) {
-            // Fall 1: Noch nichts ausgewählt -> Figur auswählen (leere Felder ignorieren)
-            if (tapped != null) {
+            // Fall 1: Noch nichts ausgewählt -> Figur auswählen (nur wer am Zug ist)
+            if (tapped != null && tapped.getColor() == game.getCurrentPlayer()) {
                 selectedRow = row;
                 selectedCol = col;
             }
@@ -181,9 +183,12 @@ public class ChessBoardView extends View {
             selectedCol = col;
         } else {
             // Fall 4: Leeres oder gegnerisches Feld -> ziehen (noch OHNE Regelprüfung)
-            board.movePiece(new ChessMove(selectedRow, selectedCol, row, col));
+            boolean moved = game.makeMove(new ChessMove(selectedRow, selectedCol, row, col));
+            if (moved) {
             selectedRow = -1;
             selectedCol = -1;
+            }
+            // Bei einem unerlaubten Zug bleibt die Figur ausgewählt
 
             ChessPiece mover = board.getPiece(selectedRow, selectedCol);
             ChessPiece captured = board.movePiece(new ChessMove(selectedRow, selectedCol, row, col));

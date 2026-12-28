@@ -1,4 +1,178 @@
 package com.example.chess2;
 
+/**
+ * Spiellogik (Model): kennt das Brett, weiß, wer am Zug ist,
+ * und prüft, ob ein Zug nach den Schachregeln erlaubt ist.
+ * Fehlt: Schach/Schachmatt, Rochade, en passant, Bauernumwandlung.
+ */
 public class ChessGame {
+    // Das Brett mit allen Figuren
+    private final ChessBoard board = new ChessBoard();
+
+
+    // Wer ist am Zug? Weiß beginnt.
+    private PieceColor currentPlayer = PieceColor.WHITE;
+
+
+    public ChessBoard getBoard() {
+        return board;
+    }
+
+
+    public PieceColor getCurrentPlayer() {
+        return currentPlayer;
+    }
+
+
+    // Führt den Zug aus, wenn er erlaubt ist.
+    // Rückgabe: true = gezogen, false = Zug nicht erlaubt
+    public boolean makeMove(ChessMove move) {
+        if (!isLegalMove(move)) {
+            return false;
+        }
+        board.movePiece(move);
+        switchPlayer();
+        return true;
+    }
+
+
+    // Nach jedem Zug ist die andere Farbe dran
+    private void switchPlayer() {
+        if (currentPlayer == PieceColor.WHITE) {
+            currentPlayer = PieceColor.BLACK;
+        } else {
+            currentPlayer = PieceColor.WHITE;
+        }
+    }
+
+
+    // Prüft, ob ein Zug erlaubt ist
+    public boolean isLegalMove(ChessMove move) {
+        // 1. Start und Ziel müssen auf dem Brett liegen
+        if (!board.isOnBoard(move.fromRow, move.fromCol)
+                || !board.isOnBoard(move.toRow, move.toCol)) {
+            return false;
+        }
+
+
+        // 2. Auf dem Startfeld muss eine Figur des Spielers stehen, der am Zug ist
+        ChessPiece piece = board.getPiece(move.fromRow, move.fromCol);
+        if (piece == null || piece.getColor() != currentPlayer) {
+            return false;
+        }
+
+
+        // 3. Stehenbleiben ist kein Zug
+        if (move.fromRow == move.toRow && move.fromCol == move.toCol) {
+            return false;
+        }
+
+
+        // 4. Eigene Figuren darf man nicht schlagen
+        ChessPiece target = board.getPiece(move.toRow, move.toCol);
+        if (target != null && target.getColor() == piece.getColor()) {
+            return false;
+        }
+
+
+        // 5. Wie weit geht der Zug? (positiv = nach unten / nach rechts)
+        int dRow = move.toRow - move.fromRow;
+        int dCol = move.toCol - move.fromCol;
+
+
+        // 6. Jede Figur hat ihre eigene Bewegungsregel
+        switch (piece.getType()) {
+            case PAWN:
+                return isLegalPawnMove(move, piece, target, dRow, dCol);
+            case KNIGHT:
+                return isLegalKnightMove(dRow, dCol);
+            case BISHOP:
+                return isLegalBishopMove(move, dRow, dCol);
+            case ROOK:
+                return isLegalRookMove(move, dRow, dCol);
+            case QUEEN:
+                // Die Dame zieht wie Läufer ODER Turm
+                return isLegalBishopMove(move, dRow, dCol) || isLegalRookMove(move, dRow, dCol);
+            default: // KING
+                // Der König zieht genau ein Feld in jede Richtung
+                return Math.abs(dRow) <= 1 && Math.abs(dCol) <= 1;
+        }
+    }
+
+
+    // Bauer: geradeaus ziehen, schräg schlagen
+    private boolean isLegalPawnMove(ChessMove move, ChessPiece piece, ChessPiece target,
+                                    int dRow, int dCol) {
+        // Weiß zieht nach oben (Zeile wird kleiner), Schwarz nach unten (Zeile wird größer)
+        int direction;
+        if (piece.getColor() == PieceColor.WHITE) {
+            direction = -1;
+        } else {
+            direction = 1;
+        }
+
+
+        // Ein Feld geradeaus, Zielfeld muss leer sein
+        if (dCol == 0 && dRow == direction && target == null) {
+            return true;
+        }
+
+
+        // Zwei Felder geradeaus: nur beim ersten Zug, beide Felder müssen leer sein
+        if (dCol == 0 && dRow == 2 * direction && !piece.hasMoved() && target == null) {
+            ChessPiece between = board.getPiece(move.fromRow + direction, move.fromCol);
+            return between == null;
+        }
+
+
+        // Ein Feld schräg nach vorne, nur wenn dort eine gegnerische Figur steht
+        if (Math.abs(dCol) == 1 && dRow == direction && target != null) {
+            return true;
+        }
+
+
+        return false;
+    }
+
+
+    // Springer: zwei Felder in eine Richtung und eins zur Seite ("L-Form"), darf springen
+    private boolean isLegalKnightMove(int dRow, int dCol) {
+        int r = Math.abs(dRow);
+        int c = Math.abs(dCol);
+        return (r == 2 && c == 1) || (r == 1 && c == 2);
+    }
+
+
+    // Läufer: schräg, beliebig weit, aber nicht über andere Figuren
+    private boolean isLegalBishopMove(ChessMove move, int dRow, int dCol) {
+        return Math.abs(dRow) == Math.abs(dCol) && isPathClear(move, dRow, dCol);
+    }
+
+
+    // Turm: gerade (waagerecht oder senkrecht), beliebig weit, aber nicht über andere Figuren
+    private boolean isLegalRookMove(ChessMove move, int dRow, int dCol) {
+        return (dRow == 0 || dCol == 0) && isPathClear(move, dRow, dCol);
+    }
+
+
+    // Prüft, ob alle Felder ZWISCHEN Start und Ziel leer sind
+    private boolean isPathClear(ChessMove move, int dRow, int dCol) {
+        // Schrittweite pro Feld: -1, 0 oder +1
+        int stepRow = Integer.signum(dRow);
+        int stepCol = Integer.signum(dCol);
+
+
+        int row = move.fromRow + stepRow;
+        int col = move.fromCol + stepCol;
+        while (row != move.toRow || col != move.toCol) {
+            if (board.getPiece(row, col) != null) {
+                return false; // Hier steht etwas im Weg
+            }
+            row = row + stepRow;
+            col = col + stepCol;
+        }
+        return true;
+    }
+
+
 }

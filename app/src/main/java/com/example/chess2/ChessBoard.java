@@ -57,4 +57,7 @@ public class ChessBoard {
         }
         return captured;
     }
+
+    public ChessBoard getBoard() {
+    }
 }
