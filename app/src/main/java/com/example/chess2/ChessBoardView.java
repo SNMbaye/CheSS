@@ -21,6 +21,13 @@ public class ChessBoardView extends View {
     private final Paint piecePaint = new Paint();
     private final Paint outlinePaint = new Paint();
 
+    // Paint für die Markierung des ausgewählten Feldes
+    private final Paint selectPaint = new Paint();
+
+    // Ausgewähltes Feld; -1 bedeutet: nichts ausgewählt
+    private int selectedRow = -1;
+    private int selectedCol = -1;
+
     // Wird benutzt, wenn die View im Code mit new ChessBoardView(this) erzeugt wird
     public ChessBoardView(Context context) {
         super(context);
@@ -46,7 +53,11 @@ public class ChessBoardView extends View {
         outlinePaint.setStyle(Paint.Style.STROKE);
         outlinePaint.setStrokeWidth(3);
         outlinePaint.setColor(Color.BLACK);
+        // Markierung: Gelb, halbtransparent (die ersten zwei Stellen "99" = Deckkraft)
+        selectPaint.setColor(Color.parseColor("#99F6E05E"));
     }
+
+
 
     @Override
     protected void onDraw(Canvas canvas) {
@@ -78,6 +89,11 @@ public class ChessBoardView extends View {
 
                 canvas.drawRect(left, top, right, bottom, paint);
 
+                // Ausgewähltes Feld halbtransparent markieren (vor der Figur,
+                // damit die Figur darüber gezeichnet wird)
+                if (row == selectedRow && col == selectedCol) {
+                    canvas.drawRect(left, top, right, bottom, selectPaint);
+                }
 
                 // Figur auf diesem Feld zeichnen (falls eine da ist)
                 ChessPiece piece = board.getPiece(row, col);
@@ -121,6 +137,44 @@ public class ChessBoardView extends View {
                 return "\u265E\uFE0E";
             default:
                 return "\u265F\uFE0E"; // PAWN
+        }
+    }
+
+    // Wird vom Touch-Listener in der GameActivity aufgerufen
+    // Umrechnen der Touch-Position in ein Feld und auswählen
+    public void tap(float x, float y) {
+        // Welches Feld wurde getroffen? Gleiche Feldgröße wie in onDraw
+        float cell = Math.min(getWidth(), getHeight()) / 8f;
+        int col = (int) (x / cell);
+        int row = (int) (y / cell);
+
+        // Touch außerhalb des Bretts ignorieren
+        if (!board.isOnBoard(row, col)) {
+            return;
+        }
+
+        ChessPiece tapped = board.getPiece(row, col);
+
+        if (selectedRow == -1) {
+            // Fall 1: Noch nichts ausgewählt -> Figur auswählen (leere Felder ignorieren)
+            if (tapped != null) {
+                selectedRow = row;
+                selectedCol = col;
+            }
+        } else if (row == selectedRow && col == selectedCol) {
+            // Fall 2: Dasselbe Feld nochmal angetippt -> Auswahl aufheben
+            selectedRow = -1;
+            selectedCol = -1;
+        } else if (tapped != null
+                && tapped.getColor() == board.getPiece(selectedRow, selectedCol).getColor()) {
+            // Fall 3: Andere Figur derselben Farbe -> Auswahl wechseln
+            selectedRow = row;
+            selectedCol = col;
+        } else {
+            // Fall 4: Leeres oder gegnerisches Feld -> ziehen (noch OHNE Regelprüfung)
+            board.movePiece(new ChessMove(selectedRow, selectedCol, row, col));
+            selectedRow = -1;
+            selectedCol = -1;
         }
     }
 }
