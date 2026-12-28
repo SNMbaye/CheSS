@@ -46,12 +46,15 @@ public class ChessBoard {
     }
 
     // Führt einen Zug aus, ohne Regeln zu prüfen (die Prüfung kommt in ChessGame)
-    public void movePiece(ChessMove move) {
+    // gibt die geschlagene Figur zurück, sonst null
+    public ChessPiece movePiece(ChessMove move) {
         ChessPiece piece = squares[move.fromRow][move.fromCol];
+        ChessPiece captured = squares[move.toRow][move.toCol];
         squares[move.toRow][move.toCol] = piece;
         squares[move.fromRow][move.fromCol] = null;
         if (piece != null) {
             piece.setHasMoved(true);
         }
+        return captured;
     }
 }

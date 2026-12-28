@@ -6,6 +6,8 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.util.AttributeSet;
 import android.view.View;
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class ChessBoardView extends View {
@@ -27,6 +29,13 @@ public class ChessBoardView extends View {
     // Ausgewähltes Feld; -1 bedeutet: nichts ausgewählt
     private int selectedRow = -1;
     private int selectedCol = -1;
+
+    // Geschlagene Figuren: capturedByWhite enthält schwarze Figuren und umgekehrt
+    private final List<ChessPiece> capturedByWhite = new ArrayList<>();
+    private final List<ChessPiece> capturedByBlack = new ArrayList<>();
+
+    public List<ChessPiece> getCapturedByWhite() { return capturedByWhite; }
+    public List<ChessPiece> getCapturedByBlack() { return capturedByBlack; }
 
     // Wird benutzt, wenn die View im Code mit new ChessBoardView(this) erzeugt wird
     public ChessBoardView(Context context) {
@@ -98,7 +107,7 @@ public class ChessBoardView extends View {
                 // Figur auf diesem Feld zeichnen (falls eine da ist)
                 ChessPiece piece = board.getPiece(row, col);
                 if (piece != null) {
-                    String symbol = symbolFor(piece.getType());
+                    String symbol = piece.getType().getSymbol();
 
                     // Mittelpunkt des Feldes; y etwas tiefer, weil Text auf der Grundlinie steht
                     float x = left + cell / 2;
@@ -175,6 +184,17 @@ public class ChessBoardView extends View {
             board.movePiece(new ChessMove(selectedRow, selectedCol, row, col));
             selectedRow = -1;
             selectedCol = -1;
+
+            ChessPiece mover = board.getPiece(selectedRow, selectedCol);
+            ChessPiece captured = board.movePiece(new ChessMove(selectedRow, selectedCol, row, col));
+            if (captured != null) {
+                if (mover.getColor() == PieceColor.WHITE) {
+                    capturedByWhite.add(captured);
+                } else {
+                    capturedByBlack.add(captured);
+                }
+            }
         }
+
     }
 }
