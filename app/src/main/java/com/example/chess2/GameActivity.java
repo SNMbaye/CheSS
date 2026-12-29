@@ -3,6 +3,7 @@ import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
+import android.widget.TextView;
 
 public class GameActivity extends AppCompatActivity {
 
@@ -14,6 +15,10 @@ public class GameActivity extends AppCompatActivity {
         // Brett aus dem Layout holen
         final ChessBoardView boardView = findViewById(R.id.chessBoardView);
 
+        // Spielstand-Anzeige aus dem Layout holen und am Anfang einmal anzeigen ("0")
+        final TextView scoreText = findViewById(R.id.scoreText);
+        updateScore(scoreText, boardView.getGame());
+
         // Touch-Listener anmelden
         boardView.setOnTouchListener(new View.OnTouchListener() {
 
@@ -23,10 +28,21 @@ public class GameActivity extends AppCompatActivity {
                 if (motionEvent.getAction() == MotionEvent.ACTION_DOWN) {
                     boardView.tap(motionEvent.getX(), motionEvent.getY());
                     boardView.invalidate(); // neu zeichnen -> onDraw wird aufgerufen
+                    updateScore(scoreText, boardView.getGame()); // Spielstand aktualisieren
                     return true;
                 }
                 return false;
             }
         });
+    }
+
+    // Zeigt den Spielstand aus Sicht von Weiß an, z. B. "+3", "-1" oder "0"
+    private void updateScore(TextView scoreText, ChessGame game) {
+        int score = game.getScore();
+        if (score > 0) {
+            scoreText.setText("+" + score);
+        } else {
+            scoreText.setText(String.valueOf(score));
+        }
     }
 }
