@@ -4,6 +4,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import androidx.appcompat.app.AppCompatActivity;
 import android.widget.TextView;
+import android.widget.Button;
 
 public class GameActivity extends AppCompatActivity {
 
@@ -18,6 +19,16 @@ public class GameActivity extends AppCompatActivity {
         // Spielstand-Anzeige aus dem Layout holen und am Anfang einmal anzeigen ("0")
         final TextView scoreText = findViewById(R.id.scoreText);
         updateScore(scoreText, boardView.getGame());
+
+        // Spiel beenden: neues Spiel vorbereiten und zurück zum vorherigen Screen
+        Button endGameButton = findViewById(R.id.endGameButton);
+        endGameButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                GameData.getInstance().newGame();
+                finish();
+            }
+        });
 
         // Touch-Listener anmelden
         boardView.setOnTouchListener(new View.OnTouchListener() {
