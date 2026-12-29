@@ -1,5 +1,8 @@
 package com.example.chess2;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Spiellogik (Model): kennt das Brett, weiß, wer am Zug ist,
  * und prüft, ob ein Zug nach den Schachregeln erlaubt ist.
@@ -14,6 +17,11 @@ public class ChessGame {
     private PieceColor currentPlayer = PieceColor.WHITE;
 
 
+    // Geschlagene Figuren: capturedByWhite enthält die schwarzen Figuren,
+    // die Weiß geschlagen hat, capturedByBlack umgekehrt
+    private final List<ChessPiece> capturedByWhite = new ArrayList<>();
+    private final List<ChessPiece> capturedByBlack = new ArrayList<>();
+
     public ChessBoard getBoard() {
         return board;
     }
@@ -23,6 +31,28 @@ public class ChessGame {
         return currentPlayer;
     }
 
+    public List<ChessPiece> getCapturedByWhite() {
+        return capturedByWhite;
+    }
+
+    public List<ChessPiece> getCapturedByBlack() {
+        return capturedByBlack;
+    }
+
+    // Spielstand = Materialvorteil aus Sicht von Weiß:
+    // Wert der von Weiß geschlagenen Figuren minus Wert der von Schwarz geschlagenen.
+    // Positiv = Weiß führt, negativ = Schwarz führt, 0 = ausgeglichen
+    public int getScore() {
+        int score = 0;
+        for (ChessPiece piece : capturedByWhite) {
+            score = score + piece.getType().getValue();
+        }
+        for (ChessPiece piece : capturedByBlack) {
+            score = score - piece.getType().getValue();
+        }
+        return score;
+    }
+
 
     // Führt den Zug aus, wenn er erlaubt ist.
     // Rückgabe: true = gezogen, false = Zug nicht erlaubt
@@ -30,7 +60,19 @@ public class ChessGame {
         if (!isLegalMove(move)) {
             return false;
         }
-        board.movePiece(move);
+
+
+        // Zug ausführen; movePiece liefert die geschlagene Figur (oder null)
+        ChessPiece captured = board.movePiece(move);
+
+        // Geschlagene Figur dem Spieler gutschreiben, der gerade gezogen hat
+        if (captured != null) {
+            if (currentPlayer == PieceColor.WHITE) {
+                capturedByWhite.add(captured);
+            } else {
+                capturedByBlack.add(captured);
+            }
+        }
         switchPlayer();
         return true;
     }
