@@ -82,6 +82,8 @@
         android:textColor="#262036"
         android:textSize="23sp"
         android:textStyle="bold"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="2dp"
         app:layout_constraintBottom_toBottomOf="@id/yourRivalImage"
         app:layout_constraintEnd_toEndOf="@id/chessBoardView"
         app:layout_constraintTop_toTopOf="@id/yourRivalImage" />
@@ -120,6 +122,8 @@
         android:textColor="#262036"
         android:textSize="23sp"
         android:textStyle="bold"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="2dp"
         app:layout_constraintBottom_toBottomOf="@id/yourImage"
         app:layout_constraintEnd_toEndOf="@id/chessBoardView"
         app:layout_constraintTop_toTopOf="@id/yourImage" />
