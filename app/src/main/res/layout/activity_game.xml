@@ -29,7 +29,7 @@
         android:layout_height="wrap_content"
         android:text="Spielstand"
         android:textColor="#262036"
-        android:textSize="23dp"
+        android:textSize="23sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="@id/endGameButton"
         app:layout_constraintEnd_toEndOf="parent"
