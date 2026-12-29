@@ -22,6 +22,14 @@ public class ChessGame {
     private final List<ChessPiece> capturedByWhite = new ArrayList<>();
     private final List<ChessPiece> capturedByBlack = new ArrayList<>();
 
+
+    // Bedenkzeit pro Spieler: 5 Minuten in Millisekunden
+    private static final long START_TIME = 5 * 60 * 1000;
+
+    // Restzeit der beiden Uhren
+    private long whiteTimeLeft = START_TIME;
+    private long blackTimeLeft = START_TIME;
+
     public ChessBoard getBoard() {
         return board;
     }
@@ -51,12 +59,44 @@ public class ChessGame {
             score = score - piece.getType().getValue();
         }
         return score;
+
+    }
+
+    // Restzeit von Weiß bzw. Schwarz in Millisekunden
+    public long getWhiteTimeLeft() {
+        return whiteTimeLeft;
+    }
+
+    public long getBlackTimeLeft() {
+        return blackTimeLeft;
+    }
+
+    // Zieht die vergangene Zeit von der Uhr des Spielers ab, der am Zug ist.
+    // Wird von der GameActivity etwa jede Sekunde aufgerufen.
+    public void tick(long elapsedMillis) {
+        if (isTimeOver()) {
+            return; // Spiel ist vorbei, Uhren stehen
+        }
+        if (currentPlayer == PieceColor.WHITE) {
+            whiteTimeLeft = Math.max(0, whiteTimeLeft - elapsedMillis);
+        } else {
+            blackTimeLeft = Math.max(0, blackTimeLeft - elapsedMillis);
+        }
+    }
+
+    // true, sobald eine der beiden Uhren bei 0 angekommen ist
+    public boolean isTimeOver() {
+        return whiteTimeLeft == 0 || blackTimeLeft == 0;
     }
 
 
     // Führt den Zug aus, wenn er erlaubt ist.
     // Rückgabe: true = gezogen, false = Zug nicht erlaubt
     public boolean makeMove(ChessMove move) {
+        // Ist eine Uhr abgelaufen, ist das Spiel vorbei: keine Züge mehr
+        if (isTimeOver()) {
+            return false;
+        }
         if (!isLegalMove(move)) {
             return false;
         }
