@@ -9,8 +9,9 @@ import android.view.View;
 
 
 public class ChessBoardView extends View {
-    // Model: Spiellogik (wer ist am Zug, welche Züge sind erlaubt)
-    private final ChessGame game = new ChessGame();
+    // Model: Spiellogik, kommt aus dem Singleton, damit das Spiel
+    // beim Drehen erhalten bleibt und nicht jedes Mal neu erzeugt wird
+    private final ChessGame game = GameData.getInstance().getGame();
     // Abkürzung zum Brett dieses Spiels (welche Figur wo steht), z. B. für onDraw
     private final ChessBoard board = game.getBoard();
 
