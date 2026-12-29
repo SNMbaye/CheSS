@@ -6,13 +6,11 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.util.AttributeSet;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
 
 
 public class ChessBoardView extends View {
     // Model: Spiellogik (wer ist am Zug, welche Züge sind erlaubt)
-    private final ChessBoard game = new ChessGame();
+    private final ChessGame game = new ChessGame();
     // Abkürzung zum Brett dieses Spiels (welche Figur wo steht), z. B. für onDraw
     private final ChessBoard board = game.getBoard();
 
@@ -32,12 +30,10 @@ public class ChessBoardView extends View {
     private int selectedRow = -1;
     private int selectedCol = -1;
 
-    // Geschlagene Figuren: capturedByWhite enthält schwarze Figuren und umgekehrt
-    private final List<ChessPiece> capturedByWhite = new ArrayList<>();
-    private final List<ChessPiece> capturedByBlack = new ArrayList<>();
-
-    public List<ChessPiece> getCapturedByWhite() { return capturedByWhite; }
-    public List<ChessPiece> getCapturedByBlack() { return capturedByBlack; }
+    // Gibt das Spiel heraus, damit die GameActivity z. B. den Spielstand abfragen kann
+    public ChessGame getGame() {
+        return game;
+    }
 
     // Wird benutzt, wenn die View im Code mit new ChessBoardView(this) erzeugt wird
     public ChessBoardView(Context context) {
@@ -131,25 +127,6 @@ public class ChessBoardView extends View {
         }
     }
 
-    // Liefert das Schach-Symbol zum Figurentyp.
-    // Für beide Farben wird das ausgefüllte Symbol benutzt und selbst eingefärbt.
-    // \uFE0E sorgt dafür, dass es als Text und nicht als buntes Emoji angezeigt wird.
-    private String symbolFor(PieceType type) {
-        switch (type) {
-            case KING:
-                return "\u265A\uFE0E";
-            case QUEEN:
-                return "\u265B\uFE0E";
-            case ROOK:
-                return "\u265C\uFE0E";
-            case BISHOP:
-                return "\u265D\uFE0E";
-            case KNIGHT:
-                return "\u265E\uFE0E";
-            default:
-                return "\u265F\uFE0E"; // PAWN
-        }
-    }
 
     // Wird vom Touch-Listener in der GameActivity aufgerufen
     // Umrechnen der Touch-Position in ein Feld und auswählen
@@ -182,24 +159,13 @@ public class ChessBoardView extends View {
             selectedRow = row;
             selectedCol = col;
         } else {
-            // Fall 4: Leeres oder gegnerisches Feld -> ziehen (noch OHNE Regelprüfung)
+            // Fall 4: Leeres oder gegnerisches Feld -> ziehen, wenn ChessGame es erlaubt
+            // (ChessGame merkt sich dabei auch geschlagene Figuren für den Spielstand)
             boolean moved = game.makeMove(new ChessMove(selectedRow, selectedCol, row, col));
             if (moved) {
-            selectedRow = -1;
-            selectedCol = -1;
-            }
-            // Bei einem unerlaubten Zug bleibt die Figur ausgewählt
-
-            ChessPiece mover = board.getPiece(selectedRow, selectedCol);
-            ChessPiece captured = board.movePiece(new ChessMove(selectedRow, selectedCol, row, col));
-            if (captured != null) {
-                if (mover.getColor() == PieceColor.WHITE) {
-                    capturedByWhite.add(captured);
-                } else {
-                    capturedByBlack.add(captured);
-                }
-            }
+                selectedRow = -1;
+                selectedCol = -1;
+            } // Bei einem unerlaubten Zug bleibt die Figur ausgewählt
         }
-
     }
 }
