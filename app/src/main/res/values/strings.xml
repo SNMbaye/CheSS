@@ -7,6 +7,29 @@
     <string name="next">Next</string>
     <string name="previous">Previous</string>
 
+    <!-- Game -->
+    <string name="game_end">X</string>
+    <string name="game_score_start">0</string>
+    <string name="game_rival">Gegner</string>
+    <string name="game_you">Du</string>
+    <string name="game_time_start">05:00</string>
+    <string name="game_rival_image">Bild deines Gegners</string>
+    <string name="game_your_image">Dein Bild</string>
+    <string name="game_white">Weiß</string>
+    <string name="game_black">Schwarz</string>
+    <string name="game_time_over">Zeit abgelaufen – %1$s gewinnt</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_username_placeholder">ChessPlayer123</string>
+    <string name="settings_profile">My CheSS Profile</string>
+    <string name="settings_account">ACCOUNT</string>
+    <string name="settings_change_password">Change Password</string>
+    <string name="settings_preferences">PREFERENCES</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_logout">Logout</string>
+
     <string name="lorem_ipsum">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam in scelerisque sem. Mauris
         volutpat, dolor id interdum ullamcorper, risus dolor egestas lectus, sit amet mattis purus
