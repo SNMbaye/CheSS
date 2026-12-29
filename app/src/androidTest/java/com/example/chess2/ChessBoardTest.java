@@ -26,6 +26,5 @@ public class ChessBoardTest {
         assertNull(board.getPiece(6, 4));
         assertEquals(PieceType.PAWN, board.getPiece(4, 4).getType());
     }
-
     **/
 }
