@@ -14,6 +14,8 @@ import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
 import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.FirebaseNetworkException;
 import androidx.appcompat.app.AlertDialog;
+import android.util.Patterns;
+
 
 public class LoginActivity extends AppCompatActivity {
     private FirebaseAuth mAuth;
@@ -33,6 +35,14 @@ public class LoginActivity extends AppCompatActivity {
         loginButton.setOnClickListener(v -> {
             loginUser();
         });
+
+        TextView textForgotPassword = findViewById(R.id.textForgotPassword);
+
+        textForgotPassword.setOnClickListener(v -> {
+            Toast.makeText(this, "Button clicked", Toast.LENGTH_SHORT).show();
+            resetPassword();
+        });
+
         TextView textRegister = findViewById(R.id.textRegister);
 
         textRegister.setOnClickListener(new View.OnClickListener() {
@@ -43,6 +53,47 @@ public class LoginActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+    }
+
+    private void resetPassword() {
+        String emailInput = email.getText().toString().trim();
+
+        if (emailInput.isEmpty()) {
+            email.setError("Enter email");
+            email.requestFocus();
+            return;
+        }
+
+        if (!Patterns.EMAIL_ADDRESS.matcher(emailInput).matches()) {
+            email.setError("Enter a valid email address");
+            email.requestFocus();
+            return;
+        }
+
+        mAuth.sendPasswordResetEmail(emailInput)
+                .addOnCompleteListener(this, task -> {
+                    if (task.isSuccessful()
+                            || task.getException() instanceof FirebaseAuthInvalidUserException) {
+
+                        new AlertDialog.Builder(LoginActivity.this)
+                                .setTitle("Password Reset")
+                                .setMessage("If an account exists with this email address, you will receive a password reset email.")
+                                .setPositiveButton("OK", null)
+                                .show();
+
+                    } else if (task.getException() instanceof FirebaseNetworkException) {
+
+                        Toast.makeText(this,
+                                "Check your internet connection",
+                                Toast.LENGTH_SHORT).show();
+
+                    } else {
+
+                        Toast.makeText(this,
+                                "Could not send password reset email. Try again later.",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 
     private void loginUser() {
