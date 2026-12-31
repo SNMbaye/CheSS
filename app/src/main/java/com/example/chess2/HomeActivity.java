@@ -3,7 +3,6 @@ package com.example.chess2;
 import android.os.Bundle;
 import android.content.Intent;
 import android.widget.ImageButton;
-
 import androidx.appcompat.app.AppCompatActivity;
 
 public class HomeActivity extends AppCompatActivity {
